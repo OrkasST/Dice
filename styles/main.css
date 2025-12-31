@@ -1,0 +1,103 @@
+*{
+    overflow: hidden; 
+    padding: 0;
+    margin: 0;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    background-color: white;
+    border-color: white;
+}
+.main_dice {
+    position: absolute;
+
+    width: 10rem;
+    height: 10rem;
+
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    border: 0.3rem solid black;
+    border-radius: 2rem;
+    
+    background-color: white;
+    border-color: black;
+
+    padding: 0.5rem;
+
+    display: grid;
+
+    justify-items: center;
+    align-items: center;
+    
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+
+    grid-template-areas:
+        "l_t m_t r_t"
+        "l_m m_m r_m"
+        "l_b m_b r_b";
+}
+
+.initialDot {
+    color: white;
+    font-size: 7rem;
+}
+
+.dot {
+    width: 2rem;
+    height: 2rem;
+
+    border-radius: 1rem;
+
+    background-color: black;
+}
+
+.l_t {
+    grid-area: l_t;
+}
+.m_t {
+    grid-area: m_t;
+}
+.r_t {
+    grid-area: r_t;
+}
+
+.l_m {
+    grid-area: l_m;
+}
+.m_m {
+    grid-area: m_m;
+}
+.r_m {
+    grid-area: r_m;
+}
+
+.l_b {
+    grid-area: l_b;
+}
+.m_b {
+    grid-area: m_b;
+}
+.r_b {
+    grid-area: r_b;
+}
+
+.black {
+    background-color: black;
+    border-color: white;
+}
+
+@keyframes Rotation {
+    0% { transform: translate(-50%, -50%) rotateZ(0deg); }
+    100% { transform: translate(-50%, -50%) rotateZ(90deg); }
+}
+
+.animate {
+    animation-name: Rotation;
+    animation-duration: 0.5s;
+    animation-iteration-count: 6;
+}
